@@ -1,4 +1,4 @@
-# Nest savings calculator
+# Savings Calculator
 
 A simple Angular savings calculator. Enter your current savings, monthly contribution, expected annual return and saving period to see an estimated balance and growth chart. Everything is calculated locally in your browser.
 

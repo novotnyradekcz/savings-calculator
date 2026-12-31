@@ -9,6 +9,11 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { MatCardModule } from '@angular/material/card';
+import { ErrorStateMatcher } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { startWith } from 'rxjs';
 import { GrowthChart } from './growth-chart/growth-chart';
 import { MAX_YEARS, projectSavings, SavingsProjection } from './savings/savings-projection';
@@ -26,7 +31,23 @@ function wholeNumber(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, CurrencyPipe, DecimalPipe, GrowthChart],
+  imports: [
+    ReactiveFormsModule,
+    CurrencyPipe,
+    DecimalPipe,
+    GrowthChart,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatToolbarModule,
+  ],
+  providers: [{
+    provide: ErrorStateMatcher,
+    useValue: {
+      isErrorState: (control: FormControl | null) =>
+        !!control && control.invalid && (control.dirty || control.touched),
+    },
+  }],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css',

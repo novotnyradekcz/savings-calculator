@@ -40,8 +40,8 @@ export class GrowthChart implements AfterViewInit, OnChanges, OnDestroy {
           {
             label: 'Savings',
             data: [],
-            borderColor: '#16866a',
-            backgroundColor: 'rgba(22, 134, 106, 0.10)',
+            borderColor: '#005cbb',
+            backgroundColor: 'rgba(0, 92, 187, 0.10)',
             borderWidth: 3,
             pointRadius: 0,
             pointHitRadius: 12,
@@ -67,16 +67,16 @@ export class GrowthChart implements AfterViewInit, OnChanges, OnDestroy {
           x: {
             type: 'linear',
             grid: { display: false },
-            ticks: { maxTicksLimit: 7, color: '#788a84', font: { size: 11 } },
-            title: { display: true, text: 'Years', color: '#788a84' },
+            ticks: { maxTicksLimit: 7, color: '#44474e', font: { size: 11 } },
+            title: { display: true, text: 'Years', color: '#44474e' },
             border: { display: false },
           },
           y: {
             beginAtZero: true,
-            grid: { color: '#edf2ef' },
+            grid: { color: '#e1e2e8' },
             ticks: {
               maxTicksLimit: 5,
-              color: '#788a84',
+              color: '#44474e',
               font: { size: 11 },
               callback: (value) =>
                 `€${new Intl.NumberFormat('en-IE', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(value))}`,

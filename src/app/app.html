@@ -1,85 +1,68 @@
-<div class="page">
-  <header class="site-header">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">✳</span>
-      <span>nest<span class="brand-dot">.</span></span>
-    </div>
-    <span class="header-label">A LITTLE PLANNING GOES A LONG WAY</span>
-  </header>
+<mat-toolbar>
+  <h1>Savings Calculator</h1>
+</mat-toolbar>
 
-  <main>
-    <section class="intro">
-      <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR FUTURE, IN FOCUS</span>
-      <h1>Small steps.<br><em>Brighter future.</em></h1>
-      <p>See how the money you set aside today can grow into something bigger tomorrow.</p>
-    </section>
+<main class="page">
+  <p class="instructions">Enter your savings details to see an estimated balance over time.</p>
 
-    <div class="calculator">
-      <section class="card inputs-card" aria-labelledby="inputs-heading">
-        <div class="section-heading">
-          <div>
-            <span class="section-kicker">01 / THE DETAILS</span>
-            <h2 id="inputs-heading">Your savings plan</h2>
-          </div>
-          <span class="heading-icon" aria-hidden="true">↗</span>
-        </div>
-        <p class="section-description">Start with a few numbers. You can change them anytime.</p>
-
+  <div class="calculator">
+    <mat-card appearance="outlined" class="calculator-card">
+      <mat-card-header>
+        <mat-card-title><h2>Savings details</h2></mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
         <form [formGroup]="form" novalidate>
-          <div class="field">
-            <label for="initialSavings">Already saved</label>
-            <span class="field-hint" id="initial-hint">What you've put away so far, in euros</span>
-            <div class="input-wrap"><span aria-hidden="true">€</span><input id="initialSavings" type="number" min="0" step="any" formControlName="initialSavings" aria-describedby="initial-hint initial-error" [attr.aria-invalid]="form.controls.initialSavings.invalid && (form.controls.initialSavings.dirty || form.controls.initialSavings.touched)" /></div>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Already saved</mat-label>
+            <span matTextPrefix aria-hidden="true">€&nbsp;</span>
+            <input matInput id="initialSavings" type="number" min="0" step="any" formControlName="initialSavings" aria-label="Already saved, in euros" />
             @if (form.controls.initialSavings.invalid && (form.controls.initialSavings.dirty || form.controls.initialSavings.touched)) {
-              <span class="error" id="initial-error">Enter a non-negative amount.</span>
+              <mat-error>Enter a non-negative amount.</mat-error>
             }
-          </div>
+          </mat-form-field>
 
-          <div class="field">
-            <label for="monthlyContribution">Monthly contribution</label>
-            <span class="field-hint" id="monthly-hint">What you'll add each month, in euros</span>
-            <div class="input-wrap"><span aria-hidden="true">€</span><input id="monthlyContribution" type="number" min="0" step="any" formControlName="monthlyContribution" aria-describedby="monthly-hint monthly-error" [attr.aria-invalid]="form.controls.monthlyContribution.invalid && (form.controls.monthlyContribution.dirty || form.controls.monthlyContribution.touched)" /><span class="input-suffix">/ month</span></div>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Monthly contribution</mat-label>
+            <span matTextPrefix aria-hidden="true">€&nbsp;</span>
+            <input matInput id="monthlyContribution" type="number" min="0" step="any" formControlName="monthlyContribution" aria-label="Monthly contribution, in euros" />
             @if (form.controls.monthlyContribution.invalid && (form.controls.monthlyContribution.dirty || form.controls.monthlyContribution.touched)) {
-              <span class="error" id="monthly-error">Enter a non-negative amount.</span>
+              <mat-error>Enter a non-negative amount.</mat-error>
             }
-          </div>
+          </mat-form-field>
 
-          <div class="field-row">
-            <div class="field">
-              <label for="annualReturn">Yearly return</label>
-              <span class="field-hint" id="return-hint">Expected interest, in percent</span>
-              <div class="input-wrap"><input id="annualReturn" type="number" min="0" step="any" formControlName="annualReturn" aria-describedby="return-hint return-error" [attr.aria-invalid]="form.controls.annualReturn.invalid && (form.controls.annualReturn.dirty || form.controls.annualReturn.touched)" /><span class="input-suffix">%</span></div>
-              @if (form.controls.annualReturn.invalid && (form.controls.annualReturn.dirty || form.controls.annualReturn.touched)) {
-                <span class="error" id="return-error">Enter a non-negative rate.</span>
-              }
-            </div>
-            <div class="field">
-              <label for="years">Time to grow</label>
-              <span class="field-hint" id="years-hint">Your saving horizon</span>
-              <div class="input-wrap"><input id="years" type="number" min="1" step="1" formControlName="years" aria-describedby="years-hint years-error" [attr.aria-invalid]="form.controls.years.invalid && (form.controls.years.dirty || form.controls.years.touched)" /><span class="input-suffix">years</span></div>
-              @if (form.controls.years.invalid && (form.controls.years.dirty || form.controls.years.touched)) {
-                <span class="error" id="years-error">Enter a positive whole number of years within the supported range.</span>
-              }
-            </div>
-          </div>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Expected yearly return</mat-label>
+            <input matInput id="annualReturn" type="number" min="0" step="any" formControlName="annualReturn" aria-label="Expected yearly return, in percent" />
+            <span matTextSuffix aria-hidden="true">%</span>
+            @if (form.controls.annualReturn.invalid && (form.controls.annualReturn.dirty || form.controls.annualReturn.touched)) {
+              <mat-error>Enter a non-negative rate.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Saving period</mat-label>
+            <input matInput id="years" type="number" min="1" step="1" formControlName="years" aria-label="Saving period, in years" />
+            <span matTextSuffix aria-hidden="true">years</span>
+            @if (form.controls.years.invalid && (form.controls.years.dirty || form.controls.years.touched)) {
+              <mat-error id="years-error">Enter a positive whole number of years within the supported range.</mat-error>
+            }
+          </mat-form-field>
         </form>
+      </mat-card-content>
+    </mat-card>
 
-        <div class="reassurance"><span aria-hidden="true">✳</span><p>A little consistency can make a big difference over time.</p></div>
-      </section>
-
-      <section class="card results-card" aria-labelledby="results-heading">
-        <div class="section-heading">
-          <div><span class="section-kicker">02 / THE POSSIBILITIES</span><h2 id="results-heading">Watch it grow</h2></div>
-          <span class="live-badge"><span></span> LIVE ESTIMATE</span>
-        </div>
-
+    <mat-card appearance="outlined" class="calculator-card">
+      <mat-card-header>
+        <mat-card-title><h2>Savings projection</h2></mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
         @if (projection(); as result) {
           <div class="result-summary" aria-live="polite">
-            <span>YOUR ESTIMATED SAVINGS</span>
+            <span>Estimated balance</span>
             <strong>{{ result.finalBalance | currency:'EUR':'symbol':'1.2-2' }}</strong>
-            <p>After {{ form.controls.years.value | number }} {{ form.controls.years.value === 1 ? 'year' : 'years' }} of saving</p>
+            <p>After {{ form.controls.years.value | number }} {{ form.controls.years.value === 1 ? 'year' : 'years' }}</p>
           </div>
-          <div class="chart-heading"><h3>Your savings over time</h3><span><i></i> Projected balance</span></div>
+          <h3>Savings over time</h3>
           <app-growth-chart [points]="result.points" />
           <details class="data-details">
             <summary>View chart data as a table</summary>
@@ -103,9 +86,8 @@
             }
           </div>
         }
-      </section>
-    </div>
-    <p class="disclaimer"><strong>A note on your estimate.</strong> Assumes a constant annual rate divided by 12, monthly compounding and contributions at the end of each month. Taxes, fees and inflation are not included. Actual returns may vary.</p>
-  </main>
-  <footer><span>Made for the future you're building.</span><span>PLAN TODAY. GROW TOMORROW.</span></footer>
-</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <p class="disclaimer"><strong>Calculation assumptions:</strong> The annual rate is divided by 12, interest is compounded monthly, and contributions are added at the end of each month. The rate and contributions are assumed to remain constant. Taxes, fees and inflation are not included. Actual returns may vary.</p>
+</main>
