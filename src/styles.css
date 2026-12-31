@@ -1,0 +1,5 @@
+* { box-sizing: border-box; }
+html { min-width: 320px; background: #f7f8f4; }
+body { margin: 0; color: #233832; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; }
+::selection { background: #c6e8d9; }
